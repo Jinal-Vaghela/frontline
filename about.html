@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Frontline</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-animate"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Frontline Logo">
+      <div class="logo-text">
+        FRONTLINE<br>
+        <span>Security Solutions</span>
+      </div>
+    </a>
+    <nav id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="security.html">Security</a>
+      <a href="it-staffing.html">IT Staffing</a>
+      <a href="about.html" class="active">About</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html" class="btn btn-primary">Get a Quote</a>
+    </nav>
+    <div class="mobile-toggle" id="mobile-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <script>
+    const navMenu = document.getElementById('nav-menu');
+    const mobileToggle = document.getElementById('mobile-toggle');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      mobileToggle.classList.toggle('active');
+    });
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        mobileToggle.classList.remove('active');
+      });
+    });
+  </script>
+
+  <section class="tagline reveal">
+    <h2>One Partner. Two Pillars.</h2>
+    <p>Frontline is a multi-disciplinary solutions provider, bridging the gap between physical safety and digital intelligence.</p>
+  </section>
+
+  <section class="service-detail">
+    <div class="service-content reveal">
+      <h2>Section I: Elite Security</h2>
+      <p>Our security division provides professional manned guarding and integrated protection solutions. We protect physical assets, corporate premises, and high-profile events with a team of highly trained, SIA-licensed professionals.</p>
+      <p>From risk assessment to rapid response, our security guards are the gold standard in physical protection, representing your brand with absolute integrity.</p>
+      <a href="security.html" class="btn btn-secondary">Explore Security Wing</a>
+    </div>
+    <div class="service-image reveal">
+      <img src="security.png" alt="Frontline Security" style="filter: brightness(0.8);">
+    </div>
+  </section>
+
+  <section class="service-detail" style="flex-direction: row-reverse;">
+    <div class="service-image reveal">
+      <img src="IT.png" alt="Frontline IT" style="filter: brightness(0.8);">
+    </div>
+    <div class="service-content reveal">
+      <h2>Section II: Global IT Staffing</h2>
+      <p>Our IT division specializes in the recruitment and supply of expert technical talent across all digital fields. We help organizations build resilient digital workforces by sourcing elite engineers, analysts, and support staff.</p>
+      <p>Whether you need to hire permanent field staff or supply a project team with specialized developers, Frontline provides the technical expertise to drive your innovation.</p>
+      <a href="it-staffing.html" class="btn btn-secondary">Explore IT Wing</a>
+    </div>
+  </section>
+
+  <section class="tagline reveal">
+    <p>By integrating physical security expertise with a deep understanding of the global IT landscape, Frontline offers a holistic approach to business continuity that is unmatched in the industry.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Frontline Security Solutions. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

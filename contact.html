@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Frontline</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-animate"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Frontline Logo">
+      <div class="logo-text">
+        FRONTLINE<br>
+        <span>Security Solutions</span>
+      </div>
+    </a>
+    <nav id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="security.html">Security</a>
+      <a href="it-staffing.html">IT Staffing</a>
+      <a href="about.html">About</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html" class="btn btn-primary">Get a Quote</a>
+    </nav>
+    <div class="mobile-toggle" id="mobile-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <script>
+    const navMenu = document.getElementById('nav-menu');
+    const mobileToggle = document.getElementById('mobile-toggle');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      mobileToggle.classList.toggle('active');
+    });
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        mobileToggle.classList.remove('active');
+      });
+    });
+  </script>
+
+  <section class="tagline reveal">
+    <h2>Let's Start a Conversation.</h2>
+    <p>Whether you need an elite security team or a digital workforce, we are ready to assist.</p>
+  </section>
+
+  <section class="contact-section">
+    <div class="contact-container reveal">
+      <form action="#" class="contact-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+            <label for="service">Required Service</label>
+            <select id="service" name="service" style="width: 100%; padding: 1rem; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 12px; color: var(--text); outline: none;">
+              <option value="security">Security Guarding</option>
+              <option value="it-staffing">IT Staffing Solutions</option>
+              <option value="careers">Job Application</option>
+              <option value="other">Other Inquiry</option>
+            </select>
+          </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell us about your requirements..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="features" style="padding-top: 0;">
+    <div class="feature-card reveal" style="text-align: left; padding: 2rem;">
+      <h3>Our HQ</h3>
+      <p>Frontline Tower<br>London Corporate Park<br>United Kingdom</p>
+    </div>
+    <div class="feature-card reveal" style="text-align: left; padding: 2rem;">
+      <h3>Email Us</h3>
+      <p>Inquiries: solutions@frontline.com<br>Support: direct@frontline.com</p>
+    </div>
+    <div class="feature-card reveal" style="text-align: left; padding: 2rem;">
+      <h3>Call Us</h3>
+      <p>Main Office: +44 20 7946 0123<br>24/7 Security Dispatch: +44 20 7946 0999</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Frontline Security Solutions. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Handle form submission (mock)
+    document.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for your message. A Frontline consultant will be in touch shortly.');
+    });
+  </script>
+</body>
+</html>

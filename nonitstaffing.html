@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Non-IT Staffing | Frontline</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-animate"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Frontline Logo">
+      <div class="logo-text">
+        FRONTLINE<br>
+        <span>Security Solutions</span>
+      </div>
+    </a>
+    <nav id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="security.html">Security</a>
+      <a href="it-staffing.html">IT Staffing</a>
+      <a href="about.html">About</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html" class="btn btn-primary">Get a Quote</a>
+    </nav>
+    <div class="mobile-toggle" id="mobile-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <script>
+    const navMenu = document.getElementById('nav-menu');
+    const mobileToggle = document.getElementById('mobile-toggle');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      mobileToggle.classList.toggle('active');
+    });
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        mobileToggle.classList.remove('active');
+      });
+    });
+  </script>
+
+  <section class="tagline reveal">
+    <h2>Specialized Non-IT Staffing.</h2>
+    <p>Flexible workforce solutions for facilities management, logistics, and administration.</p>
+  </section>
+
+  <section class="features">
+    <div class="feature-card reveal">
+      <h3>Facilities Management</h3>
+      <p>Providing professional janitorial, maintenance, and reception staff for corporate environments.</p>
+    </div>
+    <div class="feature-card reveal">
+      <h3>Logistics & Warehouse</h3>
+      <p>Vetted personnel for warehouse management, driving, and supply chain operations.</p>
+    </div>
+    <div class="feature-card reveal">
+        <h3>Administrative Support</h3>
+        <p>Expert administrative assistants, data entry clerks, and office managers to keep your business running smoothly.</p>
+      </div>
+  </section>
+
+  <footer style="padding: 4rem 5%; border-top: 1px solid var(--glass-border); text-align: center; color: var(--text-muted);">
+    <p>&copy; 2026 Frontline Security Solutions. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

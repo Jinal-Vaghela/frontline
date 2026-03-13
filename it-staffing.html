@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Staffing | Frontline</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-animate"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Frontline Logo">
+      <div class="logo-text">
+        FRONTLINE<br>
+        <span>Security Solutions</span>
+      </div>
+    </a>
+    <nav id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="security.html">Security</a>
+      <a href="it-staffing.html" class="active">IT Staffing</a>
+      <a href="about.html">About</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html" class="btn btn-primary">Get a Quote</a>
+    </nav>
+    <div class="mobile-toggle" id="mobile-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <script>
+    const navMenu = document.getElementById('nav-menu');
+    const mobileToggle = document.getElementById('mobile-toggle');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      mobileToggle.classList.toggle('active');
+    });
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        mobileToggle.classList.remove('active');
+      });
+    });
+  </script>
+
+  <section class="tagline reveal">
+    <h2>All-Field IT Staffing Excellence.</h2>
+    <p>We hire and supply top-tier talent across every digital frontier, from code to cloud.</p>
+  </section>
+
+  <section class="service-detail">
+    <div class="service-image reveal">
+      <img src="IT.png" alt="IT Staffing">
+    </div>
+    <div class="service-content reveal">
+      <h2>Hire & Supply Models</h2>
+      <p>Frontline provides flexible recruitment and staffing solutions designed to scale with your business needs. We specialize in two primary delivery models:</p>
+      <ul class="service-list">
+        <li><strong>Direct Hire (Recruitment):</strong> We source, vet, and place permanent IT field employees directly into your organization.</li>
+        <li><strong>Talent Supply (Augmentation):</strong> We supply high-caliber contractors and dedicated teams for short-term projects or long-term support.</li>
+      </ul>
+      <p>Our expertise spans **all IT fields**, ensuring you have the right technical mind for every challenge.</p>
+      <a href="contact.html" class="btn btn-primary">Source IT Talent</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card reveal">
+        <h3>Development & Engineering</h3>
+        <p>Full-stack, Mobile, AI/ML, and Blockchain developers proficient in modern tech stacks.</p>
+      </div>
+      <div class="feature-card reveal">
+        <h3>Infrastructure & Cloud</h3>
+        <p>DevOps, SRE, and Cloud Architects (AWS/Azure/GCP) to modernize your operations.</p>
+      </div>
+      <div class="feature-card reveal">
+        <h3>Cyber & Network Security</h3>
+        <p>Security Analysts, Penetration Testers, and Network Engineers to harden your perimeter.</p>
+      </div>
+      <div class="feature-card reveal">
+        <h3>Data & Analytics</h3>
+        <p>Data Scientists, Engineers, and BI Analysts to turn your information into impact.</p>
+      </div>
+      <div class="feature-card reveal">
+        <h3>IT Support & Helpdesk</h3>
+        <p>Reliable 1st, 2nd, and 3rd-line support staff for seamless hardware and software management.</p>
+      </div>
+      <div class="feature-card reveal">
+        <h3>Project Management</h3>
+        <p>Agile Scrum Masters, Product Owners, and Technical Project Managers to lead your delivery.</p>
+      </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Frontline Security Solutions. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

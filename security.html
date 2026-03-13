@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Services | Frontline</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-animate"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Frontline Logo">
+      <div class="logo-text">
+        FRONTLINE<br>
+        <span>Security Solutions</span>
+      </div>
+    </a>
+    <nav id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="security.html" class="active">Security</a>
+      <a href="it-staffing.html">IT Staffing</a>
+      <a href="about.html">About</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html" class="btn btn-primary">Get a Quote</a>
+    </nav>
+    <div class="mobile-toggle" id="mobile-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <script>
+    const navMenu = document.getElementById('nav-menu');
+    const mobileToggle = document.getElementById('mobile-toggle');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      mobileToggle.classList.toggle('active');
+    });
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        mobileToggle.classList.remove('active');
+      });
+    });
+  </script>
+
+  <section class="tagline reveal">
+    <h2>Elite Protection. Every Hour.</h2>
+    <p>We provide professional manned guarding and integrated security solutions designed for total peace of mind.</p>
+  </section>
+
+  <section class="service-detail">
+    <div class="service-content reveal">
+      <h2>Professional Security Guards</h2>
+      <p>Our security personnel are the backbone of our operation. We provide highly trained, vetted, and SIA-licensed guards for various sectors, ensuring a safe and secure environment for your business and assets.</p>
+      <ul class="service-list">
+        <li><strong>Corporate Security:</strong> Office buildings, reception management, and commercial site security.</li>
+        <li><strong>Event Security:</strong> Crowd control, VIP protection, and access management.</li>
+        <li><strong>Residential Guarding:</strong> Secure living environments with 24/7 patrol services.</li>
+        <li><strong>Retail Loss Prevention:</strong> Protecting your inventory and ensuring a safe shopping experience.</li>
+      </ul>
+      <a href="contact.html" class="btn btn-primary">Book Security Guards</a>
+    </div>
+    <div class="service-image reveal">
+      <img src="security.png" alt="Frontline Security Guard">
+    </div>
+  </section>
+
+  <section class="features" style="background: rgba(255,255,255,0.02);">
+    <div class="feature-card reveal">
+      <h3>Rapid Response</h3>
+      <p>Our teams are trained for emergency scenarios with defined rapid response protocols for immediate intervention.</p>
+    </div>
+    <div class="feature-card reveal">
+      <h3>Concierge Security</h3>
+      <p>Premium front-of-house security that blends world-class hospitality with vigilant protection.</p>
+    </div>
+    <div class="feature-card reveal">
+      <h3>Mobile Patrols</h3>
+      <p>Dynamic security coverage for larger estates and multiple locations through scheduled mobile check-ins.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Frontline Security Solutions. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
